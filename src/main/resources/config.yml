@@ -1,0 +1,128 @@
+# ============================================================
+# LilsDeferred Configuration
+# ============================================================
+#
+# Persistent command queues and scheduled actions for Paper.
+#
+# Most runtime settings can be reloaded with:
+#   /deferred reload
+#
+# Settings marked [RESTART REQUIRED] are only applied when the
+# plugin starts and will not change during a config reload.
+#
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Database
+# ------------------------------------------------------------
+
+database:
+
+  # [RESTART REQUIRED]
+  #
+  # Name of the SQLite database file used by LilsDeferred.
+  #
+  # The database is stored inside:
+  #   plugins/LilsDeferred/
+  #
+  # Changing this value effectively points LilsDeferred at a
+  # different database.
+  file: "deferred.db"
+
+
+  # [RESTART REQUIRED]
+  #
+  # Maximum amount of time SQLite will wait when the database
+  # is temporarily busy or locked before failing the operation.
+  #
+  # Value is in milliseconds.
+  #
+  # Default: 5000 (5 seconds)
+  busy-timeout-ms: 5000
+
+
+
+# ------------------------------------------------------------
+# Task Execution
+# ------------------------------------------------------------
+
+execution:
+
+  # [RESTART REQUIRED]
+  #
+  # How often LilsDeferred checks its in-memory scheduled-task
+  # queue for actions that are ready to run.
+  #
+  # This check does NOT query SQLite.
+  #
+  # 20 ticks is approximately 1 second.
+  #
+  # Default: 20
+  check-interval-ticks: 20
+
+
+  # [RESTART REQUIRED]
+  #
+  # Maximum number of due scheduled tasks that may be submitted
+  # during a single queue check.
+  #
+  # This protects the server from suddenly processing a very
+  # large backlog of overdue tasks in one tick after downtime.
+  #
+  # Remaining tasks will be processed during later checks.
+  #
+  # Default: 100
+  max-tasks-per-check: 100
+
+
+  # Maximum number of times a scheduled task may be attempted.
+  #
+  # Failed scheduled tasks are automatically retried until this
+  # limit is reached. After that, the task remains FAILED and
+  # can be reviewed or retried manually by an administrator.
+  #
+  # NEXT_LOGIN tasks are not automatically retried.
+  #
+  # Reloadable with /deferred reload.
+  #
+  # Default: 3
+  max-attempts: 3
+
+
+  # Delay before automatically retrying a failed scheduled task.
+  #
+  # This setting only applies to SCHEDULED tasks.
+  # NEXT_LOGIN tasks require manual retry after a failure.
+  #
+  # Value is in seconds.
+  #
+  # Reloadable with /deferred reload.
+  #
+  # Default: 30
+  retry-delay-seconds: 30
+
+
+
+# ------------------------------------------------------------
+# Task History
+# ------------------------------------------------------------
+
+history:
+
+  # Number of days completed and cancelled tasks remain stored
+  # before being automatically removed from the database.
+  #
+  # PENDING, RUNNING and FAILED tasks are never removed by the
+  # automatic history clean-up system.
+  #
+  # Set this to 0 to keep completed and cancelled history
+  # indefinitely.
+  #
+  # Clean-up runs periodically in the background and all database
+  # work is performed asynchronously.
+  #
+  # Reloadable with /deferred reload.
+  #
+  # Default: 30
+  retention-days: 30

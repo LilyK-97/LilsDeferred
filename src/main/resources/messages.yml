@@ -1,0 +1,50 @@
+prefix: "<dark_gray>[<gradient:#ff9fcb:#cfa7ff>LilsDeferred</gradient><dark_gray>]"
+
+no-permission: "<prefix> <red>You don't have permission to do that."
+
+usage:
+  root: "<prefix> <gray>Use <white>/deferred <in|player|list|inspect|cancel|retry|reload></white>."
+  in: "<prefix> <gray>Usage: <white>/deferred in <duration> <command...></white>"
+  player: "<prefix> <gray>Usage: <white>/deferred player <player> next-login <command...></white>"
+  list: "<prefix> <gray>Usage: <white>/deferred list [page]</white>"
+  inspect: "<prefix> <gray>Usage: <white>/deferred inspect <id></white>"
+  cancel: "<prefix> <gray>Usage: <white>/deferred cancel <id></white>"
+  retry: "<prefix> <gray>Usage: <white>/deferred retry <id></white>"
+
+duration:
+  invalid: "<prefix> <red>Invalid duration. Try something like <white>30s</white>, <white>10m</white>, <white>2h</white>, or <white>1h30m</white>."
+
+player:
+  not-found: "<prefix> <red>Player <white><player></white> could not be found in the server's player cache."
+
+task:
+  created-scheduled: "<prefix> <green>Created scheduled task <white>#<id></white> for <white><when></white>."
+  created-login: "<prefix> <green>Created next-login task <white>#<id></white> for <white><player></white>."
+  cancelled: "<prefix> <green>Task <white>#<id></white> cancelled."
+  retried: "<prefix> <green>Task <white>#<id></white> queued for retry."
+  not-found: "<prefix> <red>No deferred task with ID <white>#<id></white> exists."
+  cannot-cancel: "<prefix> <yellow>Task <white>#<id></white> cannot be cancelled in its current state."
+  cannot-retry: "<prefix> <yellow>Task <white>#<id></white> is not currently retryable."
+  invalid-id: "<prefix> <red>Task IDs must be positive whole numbers."
+  create-failed: "<prefix> <red>Could not create the deferred task."
+  operation-failed: "<prefix> <red>The database operation failed. Check the console for details."
+
+list:
+  header: "<dark_gray>──── <gradient:#ff9fcb:#cfa7ff>LilsDeferred</gradient> <gray>Page <white><page></white> <dark_gray>────"
+  empty: "<prefix> <gray>No deferred tasks were found on this page."
+  entry: "<gray>#<id> <dark_gray>• <white><status> <dark_gray>• <light_purple><trigger> <dark_gray>• <gray><payload> <dark_gray>• ✿ <inspect>"
+
+inspect:
+  header: "<dark_gray>──── <gradient:#ff9fcb:#cfa7ff>Deferred Task #<id></gradient> <dark_gray>────"
+  status: "<gray>Status: <white><status>"
+  trigger: "<gray>Trigger: <white><trigger>"
+  target: "<gray>Target: <white><target>"
+  action: "<gray>Action: <white><action>"
+  payload: "<gray>Command: <white><payload>"
+  execute-after: "<gray>Execute After: <white><execute_after>"
+  created: "<gray>Created: <white><created>"
+  attempts: "<gray>Attempts: <white><attempts>"
+  error: "<gray>Last Error: <red><error>"
+
+reload:
+  success: "<prefix> <green>Configuration and messages reloaded."

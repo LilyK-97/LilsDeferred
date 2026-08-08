@@ -1,0 +1,44 @@
+name: LilsDeferred
+version: '${version}'
+main: dev.lily.lilsdeferred.LilsDeferred
+
+description: Persistent command queues and scheduled actions for Paper servers.
+author: Lily
+
+api-version: '26.2'
+load: POSTWORLD
+
+authors: [ LilyK ]
+
+commands:
+
+  deferred:
+    description: Manage deferred actions and scheduled commands.
+    usage: /deferred <in|player|list|inspect|cancel|retry|reload>
+
+permissions:
+
+  lilsdeferred.create:
+    description: Allows creating deferred actions.
+    default: op
+
+  lilsdeferred.list:
+    description: Allows viewing deferred actions.
+    default: op
+
+  lilsdeferred.manage:
+    description: Allows inspecting, cancelling and retrying deferred actions.
+    default: op
+
+  lilsdeferred.reload:
+    description: Allows reloading LilsDeferred configuration.
+    default: op
+
+  lilsdeferred.admin:
+    description: Grants all LilsDeferred permissions.
+    default: op
+    children:
+      lilsdeferred.create: true
+      lilsdeferred.list: true
+      lilsdeferred.manage: true
+      lilsdeferred.reload: true
